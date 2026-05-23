@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="hr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tehnički Obrt - Projektiranje, 3D Print i Proizvodnja</title>
+    <!-- Tailwind CSS za moderan i responzivan dizajn -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a',
+                        accentOrange: '#f97316',
+                        panelBg: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* CSS Blueprint/Grid Pozadina (Isti efekt koji ste željeli, bez potrebe za učitavanjem vanjskih slika) */
+        .blueprint-grid {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(rgba(249, 115, 22, 0.12) 1.5px, transparent 1.5px), 
+                linear-gradient(to right, rgba(51, 65, 85, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(51, 65, 85, 0.25) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+        }
+    </style>
+</head>
+<body class="blueprint-grid text-slate-100 font-sans min-h-screen selection:bg-orange-500 selection:text-white">
+
+    <!-- NAVIGACIJA -->
+    <nav class="sticky top-0 z-50 bg-darkBg/90 backdrop-blur-md border-b border-slate-800 py-4 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-orange-600 flex items-center justify-center text-white font-heading font-bold text-xl shadow-lg shadow-orange-500/20">
+                    T
+                </div>
+                <div class="leading-none">
+                    <span class="font-heading font-bold text-lg tracking-wide block text-white">TEHNIČKI OBRT</span>
+                    <span class="text-xs text-orange-500 tracking-widest uppercase">Projektiranje i razvoj</span>
+                </div>
+            </a>
+            
+            <!-- Desktop menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#pocetna" class="hover:text-orange-500 transition-colors font-medium text-sm">Početna</a>
+                <a href="#usluge" class="hover:text-orange-500 transition-colors font-medium text-sm">Usluge</a>
+                <a href="#proces" class="hover:text-orange-500 transition-colors font-medium text-sm">Kako radimo</a>
+                <a href="#kalkulator" class="hover:text-orange-500 transition-colors font-medium text-sm">3D Kalkulator</a>
+                <a href="#kontakt" class="bg-orange-600 hover:bg-orange-500 text-white px-5 py-2 rounded-lg font-heading font-semibold text-sm transition-all shadow-md shadow-orange-600/10 hover:shadow-orange-600/30">Zatraži ponudu</a>
+            </div>
+
+            <!-- Mobile menu gumb -->
+            <button id="menu-btn" class="md:hidden text-slate-400 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile menu dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkBg border-b border-slate-800 mt-4 py-4 px-6 flex flex-col gap-4">
+            <a href="#pocetna" class="hover:text-orange-500 transition-colors py-2 text-sm border-b border-slate-800/50">Početna</a>
+            <a href="#usluge" class="hover:text-orange-500 transition-colors py-2 text-sm border-b border-slate-800/50">Usluge</a>
+            <a href="#proces" class="hover:text-orange-500 transition-colors py-2 text-sm border-b border-slate-800/50">Kako radimo</a>
+            <a href="#kalkulator" class="hover:text-orange-500 transition-colors py-2 text-sm border-b border-slate-800/50">3D Kalkulator</a>
+            <a href="#kontakt" class="bg-orange-600 text-center text-white py-3 rounded-lg font-heading font-semibold text-sm">Zatraži ponudu</a>
+        </div>
+    </nav>
+
+    <!-- HERO SEKCIJA -->
+    <header id="pocetna" class="relative max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-24 md:py-32 flex flex-col items-center text-center">
+        <!-- Značka -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-heading text-xs font-semibold tracking-wider uppercase mb-8">
+            <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span> Precizni inženjering i brza izrada
+        </div>
+        
+        <h1 class="font-heading font-bold text-4xl sm:text-5xl md:text-7xl text-white tracking-tight leading-none max-w-5xl">
+            PROJEKTIRANJE & <br class="hidden sm:inline">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">PROIZVODNJA</span>
+        </h1>
+        
+        <p class="mt-8 text-slate-400 text-lg md:text-xl max-w-3xl leading-relaxed font-light">
+            Pretvaramo kompleksne tehničke ideje u optimizirane, funkcionalne i precizne strojarske sklopove. Od parametarskog 3D modeliranja i tehničkih nacrta do brzih 3D printanih prototipova.
+        </p>
+        
+        <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
+            <a href="#kontakt" class="bg-orange-600 hover:bg-orange-500 text-white font-heading font-bold px-8 py-4 rounded-xl transition-all shadow-lg shadow-orange-600/20 hover:shadow-orange-600/40 text-center">
+                <i class="fa-solid fa-file-invoice-dollar mr-2"></i> Pokreni projekt
+            </a>
+            <a href="#usluge" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white font-heading font-semibold px-8 py-4 rounded-xl transition-all text-center">
+                Saznaj više o uslugama
+            </a>
+        </div>
+
+        <!-- Ukrasni brojevi -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-16 mt-24 border-t border-slate-800/80 pt-12 w-full max-w-4xl text-left">
+            <div>
+                <p class="font-heading font-bold text-4xl md:text-5xl text-orange-500">0.1<span class="text-lg"> mm</span></p>
+                <p class="text-xs text-slate-400 uppercase tracking-widest mt-2">Visoka preciznost rada</p>
+            </div>
+            <div>
+                <p class="font-heading font-bold text-4xl md:text-5xl text-orange-500">100%</p>
+                <p class="text-xs text-slate-400 uppercase tracking-widest mt-2">Prilagođeno proizvodnji</p>
+            </div>
+            <div class="col-span-2 md:col-span-1 text-center md:text-left">
+                <p class="font-heading font-bold text-4xl md:text-5xl text-orange-500">CAD/3D</p>
+                <p class="text-xs text-slate-400 uppercase tracking-widest mt-2">Najmoderniji alati razvoja</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEKCIJA: USLUGE -->
+    <section id="usluge" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-t border-slate-800/80">
+        <div class="text-center md:text-left mb-16">
+            <h2 class="font-heading font-bold text-3xl md:text-5xl text-white">Inženjerske Usluge</h2>
+            <p class="mt-4 text-slate-400 max-w-2xl leading-relaxed text-base md:text-lg">
+                Pružamo kompletnu podršku u razvoju proizvoda – od prvog koncepta i skice do provjere tolerancija i fizičke izrade.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Kartica 1: 3D CAD -->
+            <div class="bg-slate-900/50 border border-slate-800 hover:border-orange-500/50 rounded-2xl p-8 transition-all hover:-translate-y-1 group">
+                <div class="w-12 h-12 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-500 mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-drafting-compass text-xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-white mb-3">3D Projektiranje</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                    Izrada detaljnih parametarskih 3D modela pojedinačnih dijelova i složenih strojarskih sklopova u vodećim CAD softverima.
+                </p>
+                <span class="text-xs text-orange-400 font-semibold tracking-wider uppercase block">Autodesk Inventor & STEP</span>
+            </div>
+
+            <!-- Kartica 2: Tehnička dokumentacija -->
+            <div class="bg-slate-900/50 border border-slate-800 hover:border-orange-500/50 rounded-2xl p-8 transition-all hover:-translate-y-1 group">
+                <div class="w-12 h-12 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-500 mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-file-lines text-xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-white mb-3">Nacrti & Dokumentacija</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                    Izrada kompletnih radioničkih nacrta, sklopnih crteža i popisa materijala (sastavnica) usklađenih s ISO i HRN normama.
+                </p>
+                <span class="text-xs text-orange-400 font-semibold tracking-wider uppercase block">Spremo za CNC i radionicu</span>
+            </div>
+
+            <!-- Kartica 3: 3D Printanje -->
+            <div class="bg-slate-900/50 border border-slate-800 hover:border-orange-500/50 rounded-2xl p-8 transition-all hover:-translate-y-1 group">
+                <div class="w-12 h-12 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-500 mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-cubes text-xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-white mb-3">Brzo 3D Printanje</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                    Izrada funkcionalnih prototipova, naprava i maloserijskih plastičnih dijelova visoke točnosti koristeći FDM i SLA tehnologije.
+                </p>
+                <span class="text-xs text-orange-400 font-semibold tracking-wider uppercase block">PLA, PETG, ABS, ASA, TPU</span>
+            </div>
+
+            <!-- Kartica 4: Lasersko Graviranje (U najavi) -->
+            <div class="bg-slate-900/50 border border-slate-800 hover:border-orange-500/50 rounded-2xl p-8 transition-all hover:-translate-y-1 group relative overflow-hidden">
+                <div class="absolute top-4 right-4 bg-orange-500/20 text-orange-400 text-[10px] px-2 py-0.5 rounded font-heading font-bold uppercase tracking-wider">
+                    U najavi
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-500 mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300">
+                    <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-white mb-3">Lasersko Graviranje</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                    Uskoro u ponudi: trajno označavanje strojarskih dijelova, izrada identifikacijskih i shematskih pločica te markiranje metala.
+                </p>
+                <span class="text-xs text-orange-400 font-semibold tracking-wider uppercase block">Metali i polimeri</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCIJA: KAKO RADIMO -->
+    <section id="proces" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-t border-slate-800/80 bg-slate-950/40 rounded-3xl">
+        <div class="text-center mb-16">
+            <h2 class="font-heading font-bold text-3xl md:text-5xl text-white">Razvojni Put Proizvoda</h2>
+            <p class="mt-4 text-slate-400 max-w-xl mx-auto text-sm md:text-base">
+                Strukturirani i provjereni pristup koji eliminira pogreške i osigurava maksimalnu funkcionalnost svakog dijela.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            <!-- Korak 1 -->
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 flex flex-col items-center text-center relative">
+                <span class="font-heading font-bold text-6xl text-slate-800 mb-4">01</span>
+                <h3 class="font-heading font-bold text-xl text-white mb-2">Koncept i Analiza</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Analiziramo vašu skicu ili ideju, definiramo radne uvjete, sile i materijale koji su idealni za primjenu.
+                </p>
+            </div>
+
+            <!-- Korak 2 -->
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 flex flex-col items-center text-center relative">
+                <span class="font-heading font-bold text-6xl text-slate-800 mb-4">02</span>
+                <h3 class="font-heading font-bold text-xl text-white mb-2">CAD Konstrukcija</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Izrađujemo detaljan 3D parametarski model, optimiziramo geometriju te obavljamo provjeru tolerancija i sklapana.
+                </p>
+            </div>
+
+            <!-- Korak 3 -->
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 flex flex-col items-center text-center relative">
+                <span class="font-heading font-bold text-6xl text-slate-800 mb-4">03</span>
+                <h3 class="font-heading font-bold text-xl text-white mb-2">Proizvodnja i Test</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Generiramo radioničke nacrte i po potrebi odmah kreiramo funkcionalan 3D printani prototip za fizičku verifikaciju.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERAKTIVNI ALAT: KALKULATOR 3D PRINTANJA -->
+    <section id="kalkulator" class="max-w-4xl mx-auto px-6 py-24">
+        <div class="bg-slate-900/95 border-2 border-orange-500/30 rounded-3xl p-8 md:p-12 shadow-2xl shadow-orange-500/5 relative overflow-hidden">
+            <!-- Ukrasni detalj -->
+            <div class="absolute top-0 right-0 w-32 h-32 bg-orange-600/10 rounded-full blur-3xl"></div>
+            
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 font-heading text-xs font-semibold mb-4">
+                    <i class="fa-solid fa-calculator"></i> Brza online procjena
+                </div>
+                <h2 class="font-heading font-bold text-2xl md:text-3xl text-white">Informativni Kalkulator 3D Printa</h2>
+                <p class="mt-2 text-slate-400 text-sm">
+                    Izračunajte okvirnu cijenu izrade vašeg prototipa na temelju težine i odabranog materijala.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <!-- Unos težine -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-300 mb-2 font-heading uppercase tracking-wider" for="weight">
+                            Okvirna težina dijela (grami)
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="weight" value="50" min="5" max="2000" class="w-full bg-slate-950/80 border border-slate-700 focus:border-orange-500 rounded-xl px-4 py-3 text-white focus:outline-none transition-all font-semibold text-lg">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">g</span>
+                        </div>
+                    </div>
+
+                    <!-- Odabir materijala -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-300 mb-2 font-heading uppercase tracking-wider" for="material">
+                            Materijal
+                        </label>
+                        <select id="material" class="w-full bg-slate-950/80 border border-slate-700 focus:border-orange-500 rounded-xl px-4 py-3 text-white focus:outline-none transition-all font-semibold">
+                            <option value="0.08" selected>PLA (Standardni prototipovi, edukacija)</option>
+                            <option value="0.10">PETG (Čvršći, otporan na vlagu i kemikalije)</option>
+                            <option value="0.12">ABS/ASA (Visoka toplinska i mehanička otpornost)</option>
+                            <option value="0.15">TPU (Fleksibilan, gumirani dijelovi)</option>
+                        </select>
+                    </div>
+
+                    <!-- Unos količine -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-300 mb-2 font-heading uppercase tracking-wider" for="quantity">
+                            Količina (komada)
+                        </label>
+                        <input type="number" id="quantity" value="1" min="1" max="100" class="w-full bg-slate-950/80 border border-slate-700 focus:border-orange-500 rounded-xl px-4 py-3 text-white focus:outline-none transition-all font-semibold">
+                    </div>
+                </div>
+
+                <!-- Rezultat kalkulacije -->
+                <div class="h-full flex flex-col justify-between bg-slate-950/80 border border-slate-800 rounded-2xl p-6 text-center">
+                    <div>
+                        <span class="text-xs text-slate-400 uppercase tracking-widest font-heading block mb-2">Procijenjena cijena</span>
+                        <div id="price-output" class="text-4xl md:text-5xl font-heading font-bold text-orange-500 my-4">
+                            0,00 €
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Cijena uključuje pripremu datoteke (slicing), strojni rad i materijal. PDV se ne obračunava (obrt nije u sustavu PDV-a).
+                        </p>
+                    </div>
+
+                    <a href="#kontakt" onclick="prepareContactMessage()" class="mt-8 bg-orange-600 hover:bg-orange-500 text-white font-heading font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-orange-600/10 block text-center">
+                        Pošalji model na analizu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCIJA: KONTAKT -->
+    <section id="kontakt" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-t border-slate-800/80">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <!-- Kontakt informacije -->
+            <div>
+                <h2 class="font-heading font-bold text-3xl md:text-5xl text-white">Započnimo Suradnju</h2>
+                <p class="mt-4 text-slate-400 leading-relaxed text-sm md:text-base mb-10">
+                    Bilo da trebate kompletnu izradu tehničke dokumentacije za svoj proizvod ili brzi 3D ispis prototipa, slobodno se javite. Odgovaramo u najkraćem roku sa stručnom analizom.
+                </p>
+
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500 shrink-0">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-white">E-mail adresa</h4>
+                            <p class="text-slate-400 text-sm mt-1">info@tehnicki-obrt.hr</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500 shrink-0">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-white">Telefon / Mobitel</h4>
+                            <p class="text-slate-400 text-sm mt-1">+385 (0)91 234 5678</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center text-orange-500 shrink-0">
+                            <i class="fa-solid fa-map-pin text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-white">Lokacija rada</h4>
+                            <p class="text-slate-400 text-sm mt-1">Zagreb, Hrvatska (rad s klijentima iz cijele EU)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interaktivna kontakt forma -->
+            <div class="bg-slate-900/40 border border-slate-800 rounded-3xl p-8 shadow-xl">
+                <form id="contact-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2" for="name">Ime / Naziv tvrtke</label>
+                            <input type="text" id="name" required class="w-full bg-slate-950 border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-white focus:outline-none text-sm transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2" for="email">E-mail</label>
+                            <input type="email" id="email" required class="w-full bg-slate-950 border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-white focus:outline-none text-sm transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2" for="project-type">Vrsta projekta</label>
+                        <select id="project-type" class="w-full bg-slate-950 border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-white focus:outline-none text-sm transition-all">
+                            <option value="3D Modeliranje i CAD">3D Modeliranje / Projektiranje</option>
+                            <option value="Tehnička dokumentacija">Izrada tehničkih nacrta</option>
+                            <option value="3D ispis i prototip">3D printanje (prototipovi)</option>
+                            <option value="Kombinirana usluga">Kompletan razvoj od skice do prototipa</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2" for="message">Opis vašeg tehničkog zadatka</label>
+                        <textarea id="message" rows="4" required placeholder="Ovdje ukratko opišite dimenzije, namjenu i materijal..." class="w-full bg-slate-950 border border-slate-800 focus:border-orange-500 rounded-xl px-4 py-3 text-white focus:outline-none text-sm transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-heading font-bold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-orange-600/10 hover:shadow-orange-600/20">
+                        Pošalji upit
+                    </button>
+                    
+                    <div id="form-success" class="hidden text-center text-emerald-400 text-sm font-semibold bg-emerald-500/10 border border-emerald-500/20 py-2.5 rounded-xl">
+                        <i class="fa-solid fa-circle-check mr-2"></i> Upit uspješno generiran! Hvala vam na javljanju.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-darkBg py-8 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 TEHNIČKI OBRT. Sva prava pridržana.</p>
+            <p>Dizajnirano s fokusom na strojarski razvoj i visoku preciznost.</p>
+        </div>
+    </footer>
+
+    <!-- INTERAKTIVNA JAVASCRIPT LOGIKA -->
+    <script>
+        // Logika za mobilni izbornik
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Zatvori menu kad se klikne link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Logika kalkulatora 3D printanja
+        const weightInput = document.getElementById('weight');
+        const materialSelect = document.getElementById('material');
+        const quantityInput = document.getElementById('quantity');
+        const priceOutput = document.getElementById('price-output');
+
+        function calculatePrice() {
+            const weight = parseFloat(weightInput.value) || 0;
+            const materialMultiplier = parseFloat(materialSelect.value) || 0.08;
+            const quantity = parseInt(quantityInput.value) || 1;
+
+            // Fiksni trošak pripreme stroja (slicing i kalibracija)
+            const setupCost = 5.00; 
+
+            // Izračun cijene po komadu: težina * koeficijent materijala
+            const materialCostPerPiece = weight * materialMultiplier;
+            
+            // Ukupna procijenjena cijena
+            const totalEstimated = (setupCost + materialCostPerPiece) * quantity;
+
+            // Prikaz cijene u eurima
+            priceOutput.textContent = totalEstimated.toLocaleString('hr-HR', { style: 'currency', currency: 'EUR' });
+        }
+
+        // Dodaj event listenere na promjene u formi kalkulatora
+        weightInput.addEventListener('input', calculatePrice);
+        materialSelect.addEventListener('change', calculatePrice);
+        quantityInput.addEventListener('input', calculatePrice);
+
+        // Pokreni početni izračun
+        calculatePrice();
+
+        // Priprema poruke u kontakt formi iz kalkulatora
+        function prepareContactMessage() {
+            const weight = weightInput.value;
+            const materialName = materialSelect.options[materialSelect.selectedIndex].text;
+            const quantity = quantityInput.value;
+            const calculatedPrice = priceOutput.textContent;
+
+            const messageBox = document.getElementById('message');
+            const projectTypeSelect = document.getElementById('project-type');
+
+            projectTypeSelect.value = '3D ispis i prototip';
+            messageBox.value = `Zanima me 3D printanje prema izračunu iz kalkulatora:\n- Težina: ${weight} g\n- Materijal: ${materialName}\n- Količina: ${quantity} kom\n- Procijenjena cijena: ${calculatedPrice}\n\n[Ovdje slobodno dodajte opise vašeg modela ili priložite poveznicu na model]`;
+        }
+
+        // Slanje forme
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const successDiv = document.getElementById('form-success');
+            successDiv.classList.remove('hidden');
+            
+            // Reset forme nakon kratke odgode
+            setTimeout(() => {
+                document.getElementById('contact-form').reset();
+                successDiv.classList.add('hidden');
+                calculatePrice(); // Resetiraj kalkulator na default vrijednosti
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
